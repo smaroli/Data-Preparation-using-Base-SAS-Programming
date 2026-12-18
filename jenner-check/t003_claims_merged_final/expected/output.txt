@@ -1,0 +1,256 @@
+                                                   The Jenner System               18:34 Friday, December 18, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.CLAIMS_MERGED     Observations          5
+                         Member Type          DATA                   Variables             31
+                         Engine               PARQUET                Indexes               0
+                         Created              12/18/2026 18:34:33    Observation Length    368
+                         Last Modified        12/18/2026 18:34:33    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  32768
+Max Obs per Page    88
+Filename            /tmp/work/r_38d9eb68e9fb4af0b075d7b8b50fbc70/work/894eda92-9ffa-416c-ad4e-a63eb3971b21/claims_merged
+                    .parquet
+Release Created     1.5.144
+Host Created        LINUX
+Inode Number        16548032
+Access Permission   rw-r--r--
+File Size (bytes)   21047
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                      #    Variable          Type    Len    Format
+
+                                     22    age               Num       8
+                                     28    Amount            Num       8
+                                      6    bodypart          Char     40
+                                      5    bodypartregion    Char     40
+                                      7    ClaimID           Num       8
+                                     15    Closedate         Num       8    DATE9.
+                                     30    Fromdate          Num       8    DATE9.
+                                      2    gender            Char      1
+                                     16    Incidentdate      Num       8    DATE9.
+                                     11    Indemnity         Num       8
+                                      4    injury            Char     40
+                                     20    isdenied          Num       8
+                                     21    isfatality        Num       8
+                                     26    IsLiti            Num       8
+                                     25    IsSub             Num       8
+                                     18    Notifydate        Num       8    DATE9.
+                                     14    Opendate          Num       8    DATE9.
+                                     12    Other             Num       8
+                                      8    Paid              Num       8
+                                     24    PayCat            Char     30
+                                     29    Paydate           Num       8    DATE9.
+                                     23    PayType           Char      8
+                                     19    Receivedate       Num       8    DATE9.
+                                     10    Recovery          Num       8
+                                      9    Reserves          Num       8
+                                     17    Returndate        Num       8    DATE9.
+                                      1    status            Char      1
+                                     27    TID               Num       8
+                                     31    Todate            Num       8    DATE9.
+                                      3    type              Char     20
+                                     13    Wage              Num       8
+
+
+                                                   The Jenner System               18:34 Friday, December 18, 2026     2
+
+Claim
+  ID     status    gender    type    injury        bodypartregion    bodypart    Paid    Reserves    Recovery
+
+ 101       C         M        1      Sprain            Lower          Ankle      1500        0            0
+ 101       C         M        1      Sprain            Lower          Ankle      1500        0            0
+ 102       C         F        2      Strain            Trunk          Back       8200        0          300
+ 103       C         M        1      Laceration        Upper          Hand          0        0            0
+ 104       C         F        1      Bruise            Head           Scalp       600        0            0
+
+Claim
+  ID     Indemnity    Other    Wage     Opendate    Closedate    Incidentdate    Returndate    Notifydate    Receivedate
+
+ 101        1500         0      850    05JAN2016    01MAR2016      03JAN2016      01FEB2016     04JAN2016     06JAN2016
+ 101        1500         0      850    05JAN2016    01MAR2016      03JAN2016      01FEB2016     04JAN2016     06JAN2016
+ 102        7900         0      910    15MAR2016    20JUL2016      10MAR2016      01JUN2016     12MAR2016     16MAR2016
+ 103           0         0      700    20NOV2016    01DEC2016      09NOV2016      25NOV2016     10NOV2016     21NOV2016
+ 104         500       100      640    03FEB2017    09APR2017      01FEB2017      01MAR2017     02FEB2017     04FEB2017
+
+Claim                                     Pay                   Is     Is
+  ID     isdenied    isfatality    age    Type    PayCat       Sub    Liti     TID     Amount      Paydate     Fromdate
+
+ 101         0            0         34     P      Medical       0       0     9001     250.50    05JAN2016    01JAN2016
+ 101         0            0         34     P      Legal         0       1     9002    1200.00    05DEC2016    01DEC2016
+ 102         0            0         45     R      Indemnity     1       0     9003     830.25    15MAR2016    01MAR2016
+ 103         1            0         -1     P      Medical       0       0     9004      75.00    20NOV2016    10NOV2016
+ 104         0            0         51     P      Other         0       0     9005     410.00    02FEB2017    20JAN2017
+
+Claim
+  ID        Todate
+
+ 101     04JAN2016
+ 101     04DEC2016
+ 102     14MAR2016
+ 103     19NOV2016
+ 104     01FEB2017
+
+
+                                         Contents of the final data set Claims     18:34 Friday, December 18, 2026     3
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        SASBASE.CLAIMS_FINAL    Observations          5
+                         Member Type          DATA                    Variables             33
+                         Engine               PARQUET                 Indexes               0
+                         Created              12/18/2026 18:34:33     Observation Length    384
+                         Last Modified        12/18/2026 18:34:33     Deleted Observations  0
+                         Protection                                   Compressed            NO
+                         Data Set Type                                Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                      Data Set Page Size  32768
+                                      Max Obs per Page    85
+                                      Filename            ././claims_final.parquet
+                                      Release Created     1.5.144
+                                      Host Created        LINUX
+                                      Inode Number        16548038
+                                      Access Permission   rw-r--r--
+                                      File Size (bytes)   22346
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                         #    Variable          Type    Len    Format    Label
+
+                        22    age               Num       8
+                        28    Amount            Num       8
+                         6    bodypart          Char     40
+                         5    bodypartregion    Char     40
+                         7    ClaimID           Num       8
+                        15    Closedate         Num       8    DATE9.
+                        32    cost              Num       8              Total Cost Per Claim
+                        30    Fromdate          Num       8    DATE9.
+                         2    gender            Char      1
+                        16    Incidentdate      Num       8    DATE9.
+                        11    Indemnity         Num       8
+                         4    injury            Char     40
+                        20    isdenied          Num       8
+                        21    isfatality        Num       8
+                        26    IsLiti            Num       8
+                        25    IsSub             Num       8
+                        18    Notifydate        Num       8    DATE9.
+                        14    Opendate          Num       8    DATE9.
+                        12    Other             Num       8
+                         8    Paid              Num       8
+                        24    PayCat            Char     30
+                        29    Paydate           Num       8    DATE9.
+                        23    PayType           Char      8
+                        19    Receivedate       Num       8    DATE9.
+                        10    Recovery          Num       8
+                         9    Reserves          Num       8
+                        17    Returndate        Num       8    DATE9.
+                         1    status            Char      1
+                        27    TID               Num       8
+                        33    time              Num       8              Time to process claims
+                        31    Todate            Num       8    DATE9.
+                         3    type              Char     20
+                        13    Wage              Num       8
+
+
+                                First 100 observations displayed from the claims dataset                               4
+                                                                                   18:34 Friday, December 18, 2026
+
+
+
+        Claim
+          ID     status    gender    type    injury        bodypartregion    bodypart    Paid    Reserves
+
+         101     Closed      M        1      Sprain            Lower          Ankle      1500        0
+         101     Closed      M        1      Sprain            Lower          Ankle      1500        0
+         102     Closed      F        2      Strain            Trunk          Back       8200        0
+         103     Closed      M        1      Laceration        Upper          Hand          0        0
+         104     Closed      F        1      Bruise            Head           Scalp       600        0
+
+
+
+        Claim
+          ID     Recovery    Indemnity    Other    Wage     Opendate    Closedate    Incidentdate    Returndate
+
+         101          0         1500         0      850    05JAN2016    01MAR2016      03JAN2016      01FEB2016
+         101          0         1500         0      850    05JAN2016    01MAR2016      03JAN2016      01FEB2016
+         102        300         7900         0      910    15MAR2016    20JUL2016      10MAR2016      01JUN2016
+         103          0            0         0      700    20NOV2016    01DEC2016      09NOV2016      25NOV2016
+         104          0          500       100      640    03FEB2017    09APR2017      01FEB2017      01MAR2017
+
+
+
+        Claim                                                                  Pay                   Is
+          ID     Notifydate    Receivedate    isdenied    isfatality    age    Type    PayCat       Sub
+
+         101      04JAN2016     06JAN2016         no          no         34     P      Medical       no
+         101      04JAN2016     06JAN2016         no          no         34     P      Legal         no
+         102      12MAR2016     16MAR2016         no          no         45     R      Indemnity    yes
+         103      10NOV2016     21NOV2016        yes          no          .     P      Medical       no
+         104      02FEB2017     04FEB2017         no          no         51     P      Other         no
+
+                                                                                   Total
+                                                                                    Cost    Time to
+        Claim     Is                                                                Per     process
+          ID     Liti     TID     Amount      Paydate     Fromdate       Todate    Claim     claims
+
+         101       no    9001     250.50    05JAN2016    01JAN2016    04JAN2016     1500       56
+         101      yes    9002    1200.00    05DEC2016    01DEC2016    04DEC2016     1500       56
+         102       no    9003     830.25    15MAR2016    01MAR2016    14MAR2016     7600      127
+         103       no    9004      75.00    20NOV2016    10NOV2016    19NOV2016        0       11
+         104       no    9005     410.00    02FEB2017    20JAN2017    01FEB2017      600       65
+
+
+                                              Procedure Report for claims          18:34 Friday, December 18, 2026     5
+
+
+
+
+
+
+    ClaimID       Paid   Reserves   Recovery  Indemnity      Other  status  type                   Opendate  Closedate
+        101       1500          0          0       1500          0  Closed  1                     05JAN2016  01MAR2016
+
+        102       8200          0        300       7900          0  Closed  2                     15MAR2016  20JUL2016
+        104        600          0          0        500        100  Closed  1                     03FEB2017  09APR2017
+
+                                              Procedure Report for claims          18:34 Friday, December 18, 2026     6
+
+                                       g
+                                       e
+                                       n       isf
+                                       d  isd  ata
+                                       e  eni  lit
+                      Wage        age  r   ed    y  injury                                    bodypart
+                       850         34  M  no   no   Sprain                                    Ankle
+
+                       910         45  F  no   no   Strain                                    Back
+                       640         51  F  no   no   Bruise                                    Scalp
+
+                                              Procedure Report for claims          18:34 Friday, December 18, 2026     7
+
+
+
+
+                                 Total    Time to
+                              Cost Per    process
+                                 Claim     claims        TID     Amount    Paydate  PayType
+                                  1500         56       9001      250.5  05JAN2016  P
+                                                        9002       1200  05DEC2016  P
+                                  7600        127       9003     830.25  15MAR2016  R
+                                   600         65       9005        410  02FEB2017  P

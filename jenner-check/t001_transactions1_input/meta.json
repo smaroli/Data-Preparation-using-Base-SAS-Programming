@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_transactions1_input",
+  "source_file": "transactions1_input.sas",
+  "source_blob_sha": "cc90eb4d3b8a5de9e080176d795f37f5fae1bd64",
+  "source_commit": "28945b0a68c88c0ba1d9f04f78b99837cdc50f5c",
+  "notes": "Reads Transactions_part1.csv into work.transactions1; CSV path made relative and a 5-row sample written by autoexec.sas."
+}

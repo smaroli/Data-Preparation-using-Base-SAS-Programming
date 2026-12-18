@@ -1,0 +1,56 @@
+                                                   The Jenner System               18:34 Friday, December 18, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.TRANSACTIONS1     Observations          5
+                         Member Type          DATA                   Variables             10
+                         Engine               PARQUET                Indexes               0
+                         Created              12/18/2026 18:34:30    Observation Length    104
+                         Last Modified        12/18/2026 18:34:30    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  16384
+Max Obs per Page    157
+Filename            /tmp/work/r_942b526d45564b32b62c44484d3d10b5/work/4473efb8-62c5-4a2d-8b00-84c3db721ed1/transactions1
+                    .parquet
+Release Created     1.5.144
+Host Created        LINUX
+Inode Number        16548023
+Access Permission   rw-r--r--
+File Size (bytes)   7961
+
+
+                                       Alphabetic List of Variables and Attributes
+
+                               #    Variable    Type    Len    Label
+
+                               7    Amount      Num       8    Amount paid per transaction
+                               2    CID         Num       8    Claim ID
+                               9    Fromdate    Num       8    Service From Date
+                               4    IsLiti      Num       8    IsLitigation
+                               3    IsSub       Num       8    Is Subrogation
+                               1    PayCat      Char     30    Payment Category
+                               8    Paydate     Num       8    Payment Date
+                               5    PayType     Char      8    Payment Type
+                               6    TID         Num       8    Transaction ID
+                              10    Todate      Num       8    Service To Date
+
+
+                                                   The Jenner System               18:34 Friday, December 18, 2026     2
+
+                                                                            Amount paid             Service
+   Claim   Payment          Is                      Payment   Transaction       per       Payment     From    Service
+     ID    Category    Subrogation   IsLitigation    Type          ID       transaction     Date      Date    To Date
+
+    101    Medical          0              0           P          9001         250.50      20458     20454     20457
+    101    Legal            0              1           P          9002        1200.00      20793     20789     20792
+    102    Indemnity        1              0           R          9003         830.25      20528     20514     20527
+    103    Medical          0              0           P          9004          75.00      20778     20768     20777
+    104    Other            0              0           P          9005         410.00      20852     20839     20851
+

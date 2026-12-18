@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_claims_input",
+  "source_file": "claims_input.sas",
+  "source_blob_sha": "2d6ad64c8a20e3c37ecb4eac51c02e0fc95475d9",
+  "source_commit": "28945b0a68c88c0ba1d9f04f78b99837cdc50f5c",
+  "notes": "Reads ClaimsDataFall2017.csv into work.claims and sorts it; CSV path made relative and a 3-row sample written by autoexec.sas."
+}

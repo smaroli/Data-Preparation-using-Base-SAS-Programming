@@ -1,0 +1,228 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample datasets standing in for the output of the input and merged_transactions steps */
+5          data work.transactions1;
+6          length PayType $8 PayCat $30;
+7          input CID IsSub IsLiti PayType $ PayCat $ TID Amount Paydate :mmddyy10. Fromdate :mmddyy10. Todate :mmddyy10.;
+8          format Paydate Fromdate Todate date9.;
+9          datalines;
+13         ;
+14         run;
+
+NOTE: The data set WORK.TRANSACTIONS1 has 3 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+15
+16         data work.transactions2;
+17         length PayType $8 PayCat $30;
+18         input CID IsSub IsLiti PayType $ PayCat $ TID Amount Paydate :mmddyy10. Fromdate :mmddyy10. Todate :mmddyy10.;
+19         format Paydate Fromdate Todate date9.;
+20         datalines;
+23         ;
+24         run;
+
+NOTE: The data set WORK.TRANSACTIONS2 has 2 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+25
+26         data work.claims_sorted;
+27         length status $1 gender $1 type $20 injury bodypartregion bodypart $40;
+28         input ClaimID Paid Reserves Recovery Indemnity Other status $ Wage Opendate :mmddyy10. Closedate :mmddyy10. Incidentdate :mmddyy10. Returndate :mmddyy10. Notifydate :mmddyy10. Receivedate :mmddyy10. isdenied isfatality age gender $ type $ injury $ bodypartregion $ bodypart $;
+29         format Opendate Closedate Incidentdate Returndate Notifydate Receivedate date9.;
+30         datalines;
+35         ;
+36         run;
+
+NOTE: The data set WORK.CLAIMS_SORTED has 4 observations and 22 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37
+38         data work.transactions_sorted;
+39         set work.transactions1 work.transactions2;
+40         run;
+
+NOTE: There were 3 observations read from the data set WORK.TRANSACTIONS1.
+NOTE: There were 2 observations read from the data set WORK.TRANSACTIONS2.
+NOTE: The data set WORK.TRANSACTIONS_SORTED has 5 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+41
+42         proc sort data=work.transactions_sorted;
+43         by cid;
+44         run;
+NOTE: There were 5 observations read from the data set WORK.TRANSACTIONS_SORTED.
+NOTE: The data set WORK.TRANSACTIONS_SORTED has 5 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+45
+46
+47         /*Merge sorted datasets*/
+48
+49         /*data claims_merged;
+50         merge claims_sorted(in=cso) transactions_sorted(in=tso rename=(cid=claimid));
+51         if cso and tso;
+52         run;*/
+53
+54         data claims_merged;
+55         merge claims_sorted(in=cso) transactions_sorted(in=tso rename=(cid=claimid));
+56         by claimid;
+57         if cso=1;
+58         run;
+
+NOTE: There were 4 observations read from the data set WORK.CLAIMS_SORTED.
+NOTE: There were 5 observations read from the data set WORK.TRANSACTIONS_SORTED.
+NOTE: The data set WORK.CLAIMS_MERGED has 5 observations and 31 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+59
+60         proc contents data=claims_merged;
+61         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+62
+63         proc print data=claims_merged(obs=1000) label noobs;
+64         id claimid;
+65         run;
+
+NOTE: There were 5 observations read from the data set WORK.CLAIMS_MERGED.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+66
+67
+68         /*store the sas dataset*/
+69         libname sasbase ".";
+NOTE: Libref SASBASE was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_38d9eb68e9fb4af0b075d7b8b50fbc70
+70
+71         proc format;
+72         value answer 1='yes'
+73                      0='no';
+74         run;
+NOTE: Format ANSWER has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+75
+76         proc format;
+77         value $status 'C' = 'Closed' 'O'='Open' 'R'='Reopen';
+78         run;
+NOTE: Format $STATUS has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+79
+80         data sasbase.claims_final;
+81         set claims_merged;
+82         by claimid;
+83         cost = sum(reserves,indemnity,other,-recovery);
+84         if status='C' then time=sum(closedate,-opendate);
+85         else time=sum(today(),-opendate);
+86
+87         if age<0 then age=.;
+88
+89         label cost='Total Cost Per Claim' time='Time to process claims';
+90         run;
+
+NOTE: There were 5 observations read from the data set WORK.CLAIMS_MERGED.
+NOTE: The data set SASBASE.CLAIMS_FINAL has 5 observations and 33 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+91
+92         title 'Contents of the final data set Claims';
+93
+94         proc contents data=sasbase.claims_final;
+95         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+96
+97         title;
+98
+99         title 'First 100 observations displayed from the claims dataset';
+100
+101        proc print data=sasbase.claims_final(obs=25) label noobs;
+102        id claimid;
+103        format isdenied isfatality issub isliti answer. status $status. opendate closedate incidentdate todate returndate
+104        fromdate notifydate receivedate date9.;
+105        run;
+
+NOTE: There were 5 observations read from the data set SASBASE.CLAIMS_FINAL.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+106
+107        title;
+108
+109        title 'Procedure Report for claims';
+110
+111        proc report data=sasbase.claims_final(obs=1000);
+112        column claimid paid reserves recovery indemnity other status type opendate closedate wage age gender isdenied isfatality
+113        injury bodypart cost time TID amount paydate paytype;
+114        define claimid/order;
+115        define paid/order;
+116        define reserves/order;
+117        define recovery/order;
+118        define indemnity/order;
+119        define other/order;
+120        define status/order format=$status.;
+121        define type/order;
+122        define opendate/order format=date9.;
+123        define closedate/order format=date9.;
+124        define wage/order;
+125        define age/order;
+126        define gender/order;
+127        define isdenied/order format=answer.;
+128        define isfatality/order format=answer.;
+129        define injury/order;
+130        define bodypart/order;
+131        define cost/order;
+132        define time/order;
+133        run;
+
+NOTE: There were 4 observations read from the data set SASBASE.CLAIMS_FINAL.
+NOTE: PROCEDURE REPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+134
+135        title;
+136

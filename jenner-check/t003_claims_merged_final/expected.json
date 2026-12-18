@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-18T18:34:33.787828Z",
+  "_captured_run_id": "r_38d9eb68e9fb4af0b075d7b8b50fbc70",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.TRANSACTIONS1 has 3 observations and 10 variables.",
+    "NOTE: The data set WORK.TRANSACTIONS2 has 2 observations and 10 variables.",
+    "NOTE: The data set WORK.CLAIMS_SORTED has 4 observations and 22 variables.",
+    "NOTE: There were 3 observations read from the data set WORK.TRANSACTIONS1."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

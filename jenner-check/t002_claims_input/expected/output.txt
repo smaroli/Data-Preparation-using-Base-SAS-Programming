@@ -1,0 +1,93 @@
+                                                   The Jenner System               18:34 Friday, December 18, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.CLAIMS_SORTED     Observations          3
+                         Member Type          DATA                   Variables             23
+                         Engine               PARQUET                Indexes               0
+                         Created              12/18/2026 18:34:32    Observation Length    968
+                         Last Modified        12/18/2026 18:34:32    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                YES
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  65536
+Max Obs per Page    67
+Filename            /tmp/work/r_f88c83bac45441399a69112645a14520/work/11876b04-35bb-45cb-ab4b-7adb663ff6f2/claims_sorted
+                    .parquet
+Release Created     1.5.144
+Host Created        LINUX
+Inode Number        16548024
+Access Permission   rw-r--r--
+File Size (bytes)   17321
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                            #    Variable          Type    Len    Label
+
+                           16    age               Num       8    Age
+                            3    bodypart          Char    200    Body Part
+                            2    bodypartregion    Char    200    Body part region
+                            6    ClaimID           Num       8    Unique Claim ID
+                           21    closedate         Num       8    Claim closed date
+                           17    gender            Char      8    Gender
+                           18    Incidentdate      Num       8    Incident Date
+                            1    IncidentDesc      Char    200    Incident description
+                           10    Indemnity         Num       8    Indemnity paid
+                            4    injury            Char    200    Type of Injury
+                           14    isdenied          Num       8    Is denied
+                           15    isfatality        Num       8    Is fatal
+                           22    notifydate        Num       8    Employer notified date
+                           20    opendate          Num       8    Claim open date
+                           11    Other             Num       8    Other paid
+                            7    Paid              Num       8    Total Amount Paid
+                           23    receivedate       Num       8    Claim received date
+                            9    Recovery          Num       8    Recovery from liable party
+                            8    Reserves          Num       8    Reserves for open claims
+                           19    returndate        Num       8    Return Date
+                           12    Status            Char      8    Claim Status
+                            5    type              Char     20    Type of claim
+                           13    Wage              Num       8    Average Weekly Wage
+
+
+                                                    Sort Information
+
+                                            Sortedby                ClaimID
+                                            Validated               YES
+                                            Character Set           ASCII
+
+
+                                                   The Jenner System               18:34 Friday, December 18, 2026     2
+
+
+              Unique                                                                      Type      Total
+               Claim                            Body part          Body     Type of        of      Amount
+                ID      Incident description    region             Part     Injury        claim     Paid
+
+                101     Slipped on wet floor    Lower Extremity    Ankle    Sprain          1       1500
+                102     Lifting injury          Trunk              Back     Strain          2       8200
+                103     Cut by blade            Upper Extremity    Hand     Laceration      1          0
+
+                                    Recovery
+              Unique    Reserves      from                                      Average
+               Claim    for open     liable     Indemnity    Other    Claim      Weekly      Is        Is
+                ID       claims       party        paid       paid    Status      Wage     denied    fatal
+
+                101         0            0         1500        0        C         850         0        0
+                102         0          300         7900        0        C         910         0        0
+                103         0            0            0        0        C         700         1        0
+
+
+              Unique                                           Claim     Claim    Employer      Claim
+               Claim                     Incident    Return     open    closed    notified    received
+                ID      Age    Gender      Date       Date      date     date       date        date
+
+                101      34      M         20456      20485    20458     20514      20457       20459
+                102      45      F         20523      20606    20528     20655      20525       20529
+                103      -1      M         20767          .    20778     20789      20768       20779
+

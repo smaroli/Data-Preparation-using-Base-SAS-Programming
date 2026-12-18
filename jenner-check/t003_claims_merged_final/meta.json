@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_claims_merged_final",
+  "source_file": "claims_final.sas",
+  "source_blob_sha": "3db887bcf6bfe74866bf54adb87ca5232f18cc61",
+  "source_commit": "28945b0a68c88c0ba1d9f04f78b99837cdc50f5c",
+  "notes": "claims_merged.sas + claims_final.sas run in sequence; autoexec.sas supplies small claims_sorted and transactions_sorted datasets; libname path set to \".\"."
+}
